@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparte tu dragón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Nunito+Sans:ital,wght@0,400;0,600;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; padding: 40px 16px;
+    background: #120c0a; color: #f6eee3;
+    font-family: 'Nunito Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; text-align: center;
+  }
+  .caja { width: 100%; max-width: 420px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .presenta {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 800; letter-spacing: 0.28em; text-transform: uppercase; color: #e6c46e;
+  }
+  h1 { margin: 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 40px; line-height: 1.05; }
+  .sub { margin: 0; font-family: 'Cinzel', serif; font-weight: 500; font-size: 22px; color: #b9a6e8; }
+  .texto { margin: 8px 0 0; font-size: 17px; line-height: 1.5; color: #cfc2b3; }
+  .etiqueta {
+    padding: 10px 22px; border: 1.5px solid #e6c46e; border-radius: 999px;
+    font-size: 18px; font-weight: 800; color: #f6eee3;
+  }
+  .etiquetas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .hashtag { margin: 4px 0 0; font-family: 'Cinzel', serif; font-weight: 700; font-size: 22px; color: #b9a6e8; }
+  .boton {
+    margin-top: 10px; width: 100%; min-height: 56px; padding: 16px 24px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 14px; background: #e6c46e; color: #1d140f;
+    font-size: 19px; font-weight: 800; text-decoration: none;
+  }
+  .boton:hover { background: #f3dc9c; }
+  .nota { margin: 0; font-size: 14px; font-style: italic; color: #cfc2b3; }
+</style>
+</head>
+<body>
+  <main class="caja">
+    <div class="presenta">
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e6c46e" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+      <span>Dragon's Gate</span>
+      <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#e6c46e" stroke-width="1.8"><path d="M12 2v20M2 12h20M5 5l14 14M19 5L5 19"/></svg>
+    </div>
+    <h1>¡Comparte tu dragón!</h1>
+    <p class="sub">Taller de Acuarela</p>
+    <p class="texto">Sube una foto de tu obra a tus historias de Instagram y etiquétanos:</p>
+    <div class="etiquetas">
+      <div class="etiqueta">@vintagewave_watercolor</div>
+      <div class="etiqueta">@dragonsgatecentro</div>
+      <div class="etiqueta">@dg.boulevard</div>
+    </div>
+    <p class="hashtag">#DragonesDeAcuarela</p>
+    <a class="boton" id="abrir-instagram" href="#">Abrir cámara de Instagram</a>
+    <p class="nota">Si no se abre sola, toca el botón.</p>
+  </main>
+  <script>
+    (function () {
+      var APP_URL = "instagram://story-camera";
+      var FALLBACK_URL = "https://www.instagram.com/";
+
+      function abrirInstagram() {
+        var t = setTimeout(function () {
+          if (!document.hidden) {
+            window.location.href = FALLBACK_URL;
+          }
+        }, 1200);
+
+        window.location.href = APP_URL;
+
+        setTimeout(function () {
+          clearTimeout(t);
+        }, 2000);
+      }
+
+      document.getElementById("abrir-instagram").addEventListener("click", function (e) {
+        e.preventDefault();
+        abrirInstagram();
+      });
+
+      var esMovil = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      if (esMovil) {
+        setTimeout(abrirInstagram, 600);
+      }
+    })();
+  </script>
+</body>
+</html>
